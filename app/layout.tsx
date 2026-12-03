@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Sora } from "next/font/google";
+import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+const display = Schibsted_Grotesk({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["200", "300", "400", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -47,18 +47,18 @@ export const metadata: Metadata = {
     images: ["/og-v2.png"],
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/qsl-icon.png", shortcut: "/qsl-icon.png", apple: "/qsl-icon.png" },
+  icons: { icon: "/mark.svg", shortcut: "/mark.svg", apple: "/mark.svg" },
 };
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#030405",
+  themeColor: "#08090a",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${sora.variable} ${jetBrainsMono.variable}`}>{children}</body>
+      <body className={`${display.variable} ${jetBrainsMono.variable}`}>{children}</body>
     </html>
   );
 }
