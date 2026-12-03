@@ -14,7 +14,6 @@ export const projects = [
     "video": "/work/casa-motion.mp4",
     "ratio": "820 / 486",
     "tags": "Brand · Web · Hospitality",
-    "claim": "A building that has already lasted doesn’t need to shout.",
     "frames": [
       "/work/casa-heritage.jpg",
       "/work/casa-property.jpg"
@@ -25,7 +24,8 @@ export const projects = [
       "Room to stay"
     ],
     "end": "A booking calendar would be the quickest introduction. It would also leave out the reason to visit.",
-    "path": "/work/01-casa-da-piedade"
+    "path": "/work/01-casa-da-piedade",
+    "overview": "A bilingual website for a historic guesthouse in Ponte de Lima, with accommodation details, a family archive and a record of restoration work."
   },
   {
     "number": "02",
@@ -42,7 +42,6 @@ export const projects = [
     "video": "/work/petricor-motion.mp4",
     "ratio": "900 / 540",
     "tags": "Editorial · Art direction",
-    "claim": "The catalogue is the product.",
     "frames": [
       "/work/petricor-joinery.jpg",
       "/work/petricor-chair.jpg"
@@ -53,7 +52,8 @@ export const projects = [
       "One piece at a time"
     ],
     "end": "A smaller selection fits on screen. In return, there’s space to see the grain, the edges and how each piece stands.",
-    "path": "/work/02-petricor"
+    "path": "/work/02-petricor",
+    "overview": "A portfolio for a furniture maker, with photographs of finished pieces, materials and joinery."
   },
   {
     "number": "03",
@@ -71,7 +71,6 @@ export const projects = [
     "video": "/work/nightshelf-swipe.mp4",
     "ratio": "390 / 844",
     "tags": "Product · Mobile",
-    "claim": "A private shelf, not a public feed.",
     "frames": [
       "/work/ns-2.png",
       "/work/ns-5.png"
@@ -82,7 +81,8 @@ export const projects = [
       "A deliberate second step"
     ],
     "end": "Adding a title to the library takes another tap. A passing interest never turns into a commitment by accident.",
-    "path": "/work/03-nightshelf"
+    "path": "/work/03-nightshelf",
+    "overview": "An app for discovering films, series, anime and books, saving titles for later and tracking what you’ve watched or read."
   },
   {
     "number": "04",
@@ -100,7 +100,6 @@ export const projects = [
     "video": "/work/weekline-motion.mp4",
     "ratio": "390 / 700",
     "tags": "Product · Work journal",
-    "claim": "A week is the only unit that fits in a head.",
     "frames": [
       "/work/weekline-832.jpg",
       "/work/weekline-833.jpg"
@@ -111,7 +110,8 @@ export const projects = [
       "A smaller horizon"
     ],
     "end": "A month would fit more work on screen. A week leaves enough detail to remember where the time actually went.",
-    "path": "/work/04-weekline"
+    "path": "/work/04-weekline",
+    "overview": "A work journal that groups focus sessions by project and turns them into a weekly report."
   },
   {
     "number": "05",
@@ -129,7 +129,6 @@ export const projects = [
     "video": "/work/ferias-motion.mp4",
     "ratio": "900 / 540",
     "tags": "Platform · Full stack",
-    "claim": "The boring parts, done properly.",
     "frames": [
       "/work/ferias-dashboard-current.jpg",
       "/work/ferias-year-current.jpg"
@@ -140,7 +139,8 @@ export const projects = [
       "A separate view for the year"
     ],
     "end": "The calendar stays focused on the next arrival. Longer trends live in a separate annual view.",
-    "path": "/work/05-ferias-bv"
+    "path": "/work/05-ferias-bv",
+    "overview": "A property management app for short stays. Hosts can check bookings, seasonal rates and guest details across properties in one calendar."
   },
   {
     "number": "06",
@@ -157,7 +157,6 @@ export const projects = [
     "video": "/work/downloads-motion.mp4",
     "ratio": "900 / 540",
     "tags": "macOS · Automation",
-    "claim": "It should have come with the machine.",
     "frames": [
       "/work/downloads-rules.jpg",
       "/work/downloads-general.jpg"
@@ -168,7 +167,8 @@ export const projects = [
       "Control over speed"
     ],
     "end": "Reviewing a dry run takes a moment. It also makes it possible to catch a rule that would move the wrong files.",
-    "path": "/work/06-downloads-organizer"
+    "path": "/work/06-downloads-organizer",
+    "overview": "A Mac menu bar app that automatically renames and sorts downloaded files using rules you set."
   },
   {
     "number": "07",
@@ -185,7 +185,6 @@ export const projects = [
     "video": "/work/my5-motion.mp4",
     "ratio": "390 / 844",
     "tags": "Product · Private social",
-    "claim": "Small on purpose.",
     "frames": [
       "/work/my5-2.png",
       "/work/my5-3.png"
@@ -196,6 +195,7 @@ export const projects = [
       "A limit by design"
     ],
     "end": "There’s no public audience to grow. The whole experience is built around people who already know each other.",
-    "path": "/work/07-my5"
+    "path": "/work/07-my5",
+    "overview": "A private check-in app for up to five people. Share a feeling with your circle and reply with a voice note, photo or short video."
   }
 ]
