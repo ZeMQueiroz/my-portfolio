@@ -16,19 +16,52 @@ h1 span{color:#aacbff}
 p{color:#bdc6d4;max-width:62ch}
 .intro p{font-size:clamp(1rem,1.65vw,1.45rem);margin:0}
 #work{padding-top:36px}
-.index{gap:12px 28px;margin:20px 0 36px}
 article,#studio,footer{border-top:1px solid #ffffff24;padding:clamp(56px,8vw,120px) 0}
 article{display:grid;grid-template-columns:40% 54%;gap:6%;align-items:center}
 h2,h3{font-size:clamp(2.15rem,4.1vw,4.2rem)}
 figure{margin:0;display:grid;place-items:center;background:radial-gradient(ellipse,color-mix(in srgb,var(--accent) 16%,#080b10),#0d1118);border-radius:18px;padding:6%;min-width:0}
 video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#080a0d;border-radius:9px;box-shadow:0 18px 42px #0006}
-:is(#nightshelf,#weekline,#my5) video{aspect-ratio:9/19;width:min(70%,260px);border-radius:22px}
 details{margin:24px 0}
 .visit{display:inline-block;color:var(--accent);border-bottom:1px solid;padding-bottom:3px}
 footer nav{margin-top:36px}
 @media(max-width:850px){
  article{grid-template-columns:100%;gap:36px}
  .intro small,.intro p{max-width:29ch}
- .index{gap:10px 20px}
 }
 @media(max-width:540px){h1{font-size:15vw}.intro{min-height:480px}small{font-size:.81rem}header nav{gap:14px}}
+.tabs{display:flex;flex-wrap:wrap;gap:4px  clamp(8px,1.5vw,24px);border-bottom:1px solid #ffffff21}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 2px;color:#adb9ca;font:400 .91rem var(--font-sora),sans-serif;cursor:pointer;scroll-margin-top:90px}
+.tabs button:hover{color:white}
+.tabs button[aria-selected=true]{border-color:#9ec6ff;color:#eef6ff}
+.gallery{position:relative;overflow:clip}
+.gallery article{border:0;padding:clamp(32px,5vw,72px) 0;min-height:clamp(540px,48vw,710px);outline-offset:-3px}
+article[hidden]{display:none}
+.leaving{position:absolute;inset:0 0 auto;pointer-events:none;animation:depart .32s ease-in both}
+.entering{animation:arrive .48s cubic-bezier(.2,.75,.25,1) both}
+@keyframes depart{to{transform:translateX(calc(-36% * var(--dir)));opacity:0}}
+@keyframes arrive{from{transform:translateX(calc(45% * var(--dir)));opacity:0}}
+figure{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.32;width:100%;padding:11%}
+figure img{position:absolute;width:48%;height:56%;object-fit:cover;border-radius:10px;opacity:.62;box-shadow:0 10px 25px #0006;transform:rotate(var(--tilt))}
+figure img:first-child{left:3%;top:8%;--tilt:-6deg}
+figure img:nth-child(2){right:3%;bottom:8%;--tilt:6deg}
+figure video{position:relative;z-index:1}
+figure.portrait{padding:4%}
+.portrait video{aspect-ratio:9/19;width:34%;border-radius:20px}
+.portrait img{width:30%;height:76%;object-fit:contain;top:12%}
+.portrait img:first-child{left:12%}
+.portrait img:nth-child(2){right:12%}
+.entering img{animation:fan .65s .1s ease-out backwards}
+.entering video{animation:focus-in .45s .08s ease-out backwards}
+@keyframes fan{from{opacity:0;transform:translateX(calc(var(--offset,1) * 45%)) scale(.85)}}
+figure img:nth-child(2){--offset:-1}
+@keyframes focus-in{from{transform:scale(.95)}}
+@media(max-width:850px){
+ .gallery article{min-height:0}
+ figure{grid-row:1;max-width:580px;justify-self:center}
+ .tabs{column-gap:16px}
+ .tabs button{font-size:.875rem;padding:9px 0;scroll-margin-top:150px}
+}
+@media(prefers-reduced-motion:reduce){
+ .entering,.entering img,.entering video{animation:none}
+ .leaving{display:none}
+}

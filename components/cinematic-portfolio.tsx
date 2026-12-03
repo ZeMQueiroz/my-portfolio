@@ -1,3 +1,5 @@
+"use client";
+import {useState, useEffect, useRef} from "react";
 const projects = [
   {
     "number": "01",
@@ -116,17 +118,7 @@ export function CinematicPortfolio() {
     </section>
     <section id="work">
       <h2 className="label">Selected work</h2>
-      <nav className="index" aria-label="Jump to project">{projects.map(p=><a key={p.id} href={'#'+p.id}>{p.title}</a>)}</nav>
-      {projects.map(p=><article id={p.id} key={p.id} style={{'--accent':p.color} as React.CSSProperties}>
-        <div>
-          <small>{p.category}</small>
-          <h3>{p.title}</h3>
-          <p>{p.description}</p>
-          <details><summary>Role and design decisions</summary><p>{p.contribution}</p><p>{p.decision}</p></details>
-          <a className="visit" href={p.href}>{p.linkText}</a>
-        </div>
-        <figure><video controls playsInline preload="none" poster={p.poster} src={p.video} aria-label={p.title+' product walkthrough'} /></figure>
-      </article>)}
+      <ProjectTabs />
     </section>
     <section id="studio">
       <small>The studio</small>
@@ -141,4 +133,86 @@ export function CinematicPortfolio() {
       <nav><a href="mailto:zemqueiroz@gmail.com">zemqueiroz@gmail.com</a><a href="https://github.com/ZeMQueiroz">GitHub</a><a href="https://www.linkedin.com/in/josemqueiroz/">LinkedIn</a><a href="#hero">Back to top</a></nav>
     </footer>
   </main>
+}
+
+
+const artwork = [
+  ["casa-property.jpg","casa-heritage.jpg"],
+  ["petricor-chair.jpg","petricor-joinery.jpg"],
+  ["ns-2.png","ns-5.png"],
+  ["weekline-832.jpg","weekline-833.jpg"],
+  ["ferias-dashboard.webp","ferias-year.webp"],
+  ["downloads-general.jpg","downloads-rules.jpg"],
+  ["my5-2.png","my5-3.png"]
+];
+
+function ProjectTabs(){
+  const [slide,setSlide]=useState({current:0,previous:-1,direction:1});
+  const {current,previous,direction}=slide;
+  const video=useRef<HTMLVideoElement>(null);
+  const pick=(index:number)=>{
+    setSlide(old=>index===old.current?old:{
+      current:index,previous:matchMedia("(prefers-reduced-motion: reduce)").matches?-1:old.current,
+      direction:index>old.current?1:-1
+    });
+  };
+  useEffect(()=>{
+    function sync(){
+      const index=projects.findIndex(p=>location.hash==="#"+p.id);
+      if(index>=0) pick(index);
+    }
+    sync();
+    window.addEventListener("hashchange",sync);
+    return ()=>window.removeEventListener("hashchange",sync);
+  },[]);
+  useEffect(()=>{
+    const player=video.current;
+    if(!player)return;
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+    const update=()=>{if(reduced.matches)player.pause();else player.play().catch(()=>{});};
+    update();
+    reduced.addEventListener("change",update);
+    return ()=>{player.pause(); reduced.removeEventListener("change",update);};
+  },[current]);
+  return <>
+    <div role="tablist" aria-label="Projects" className="tabs">
+      {projects.map((p,i)=><button key={p.id} role="tab" id={p.id} aria-controls={"panel-"+p.id}
+        aria-selected={current===i} tabIndex={current===i?0:-1}
+        onClick={()=>{pick(i);history.replaceState(null,"","#"+p.id)}}
+        onKeyDown={e=>{
+          const n=projects.length;
+          const target=({ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1} as Record<string,number>)[e.key];
+          if(typeof target!=="number")return;
+          e.preventDefault();
+          const tab=document.getElementById(projects[target].id);
+          tab?.focus({preventScroll:true});tab?.click();
+        }}>{p.title}</button>)}
+    </div>
+    <div className="gallery" style={{"--dir":direction} as React.CSSProperties}>
+      {projects.map((p,i)=>{
+        const leaving=i===previous;
+        const active=i===current;
+        return <article role="tabpanel" id={"panel-"+p.id} aria-labelledby={p.id} key={p.id}
+          hidden={!active&&!leaving} inert={!active} tabIndex={active?0:-1}
+          className={leaving?"leaving":active?"entering":""}
+          onAnimationEnd={e=>{if(leaving&&e.target===e.currentTarget)setSlide(old=>old.previous===i?{...old,previous:-1}:old)}}
+          style={{"--accent":p.color} as React.CSSProperties}>
+          {(active||leaving)&&<>
+        <div>
+          <small>{p.category}</small>
+          <h3>{p.title}</h3>
+          <p>{p.description}</p>
+          <details><summary>Role and design decisions</summary><p>{p.contribution}</p><p>{p.decision}</p></details>
+          <a className="visit" href={p.href}>{p.linkText}</a>
+        </div>
+
+          <figure className={[2,3,6].includes(i)?"portrait":""}>
+            {artwork[i].map(src=><img key={src} alt="" src={"/work/"+src} />)}
+            <video ref={active?video:null} muted loop controls playsInline preload="none" poster={p.poster} src={p.video} aria-label={p.title+" product walkthrough"} />
+          </figure>
+          </>}
+        </article>
+      })}
+    </div>
+  </>
 }
