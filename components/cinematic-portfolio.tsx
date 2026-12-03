@@ -72,18 +72,18 @@ function Reel(){
  <div ref={rail} className="track" onScroll={e=>{const el=e.currentTarget;set(Math.max(0,Math.min(6,Math.round(el.scrollLeft/el.clientWidth))))}}>
  {items.map((p,i)=><article key={p.id} style={tint(i)} inert={index!==i} aria-hidden={index!==i}>
  <small>{p.tags}</small><h2><b>{p.title}</b></h2><p>{p.overview}</p>
- <a className="btn" href={p.path}>Open the case</a>
+ <a className="btn" href={p.href.startsWith("https://") ? p.href : p.path} aria-label={"Visit "+p.title}>Visit</a>
  <Canvas id={i} active={i===index}/></article>)}</div></section>
 }
 function Skills(){
  const services=[
-   ["Websites","I organise content, design layouts and build responsive websites for businesses, portfolios and archives.",0,1],
-   ["Web and mobile apps","I map out how people use a product, prototype the key screens and build the interface and the systems behind it.",4,2],
-   ["Mac utilities","I build native Mac apps that automate repetitive tasks, from renaming downloads to sorting files into folders.",5]
- ] as const;
- return <section className="wrap skills"><h2>What the studio does</h2>
- <div className="services">{services.map(([title,copy,...examples])=><div key={title}>
- <h3>{title}</h3><p>{copy}</p><div>{examples.map(i=><a key={i} href={items[i].path}>{items[i].title}</a>)}</div>
+   ["Product strategy","I help you identify who the product is for, decide which features matter and define what to build first."],
+   ["Interface design","I map out how people move through your product and turn those flows into interactive prototypes and reusable interface components."],
+   ["Development","I build websites, web and mobile apps, and desktop software. I also connect them to your existing tools and automate repetitive work."]
+ ];
+ return <section className="wrap skills"><h2>What we do</h2>
+ <div className="services">{services.map(([title,copy])=><div key={title}>
+ <h3>{title}</h3><p>{copy}</p>
  </div>)}</div></section>
 }
 function Case({id}:{id:number}){
