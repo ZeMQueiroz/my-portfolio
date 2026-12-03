@@ -130,17 +130,37 @@ export function CinematicPortfolio() {
       <h2 className="label">Selected work</h2>
       <ProjectTabs />
     </section>
-    <section id="studio">
-      <small>The studio</small>
-      <h2>One person behind the studio.</h2>
-      <p>I’m José Queiroz. I design and build websites, mobile apps and tools for the Mac.</p>
-      <p>I work directly with you from the first sketch through launch.</p>
+    <section id="studio" aria-labelledby="studio-name">
+      <svg className="stack-art" aria-hidden="true" viewBox="0 0 480 340" fill="none">
+        <defs>
+          <linearGradient id="edge" x1="0" y1="0" x2="1" y2=".3"><stop stopColor="#ac94ff"/><stop offset=".5" stopColor="#729fff"/><stop offset="1" stopColor="#63edff"/></linearGradient>
+          <linearGradient id="glass" x2="0" y2="1"><stop stopColor="#101e37"/><stop offset="1" stopColor="#285995" stopOpacity=".48"/></linearGradient>
+          <pattern id="dots" width="14" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#acdaff" opacity=".43"/></pattern>
+          <path id="plate" d="M220 28 Q240 18 260 28 L397 97 Q416 107 397 117 L260 186 Q240 196 220 186 L83 117 Q64 107 83 97Z"/>
+        </defs>
+        { [2,1,0].map(i=><g key={i} transform={`translate(0 ${i*56})`}>
+          {Array.from({length:9},(_,j)=><use key={j} href="#plate" y={12-j*1.35} stroke="url(#edge)" opacity={.14+j*.035}/>)}
+          <use href="#plate" fill="url(#glass)" stroke="url(#edge)" strokeWidth="1.6"/>
+          <use href="#plate" fill="url(#dots)"/>
+        </g>)}
+        <path d="M220 87L182 107L220 127M260 87L298 107L260 127" stroke="#9feaff" strokeWidth="7" strokeLinejoin="round"/>
+      </svg>
+      <div className="bio">
+        <small>The studio</small>
+        <h2 id="studio-name">José Queiroz</h2>
+        <p className="role">Independent designer &amp; engineer</p>
+        <p>Quiet Stack Labs is my studio. I design and build websites, mobile apps and Mac utilities. When we work together, the person sketching the first screen is also the one writing the code.</p>
+      </div>
     </section>
     <footer id="contact">
-      <small>Contact</small>
-      <h2>Start a conversation</h2>
-      <p>Tell me what you’re building, where it feels stuck, and what a good outcome would look like.</p>
-      <nav><a href="mailto:zemqueiroz@gmail.com">zemqueiroz@gmail.com</a><a href="https://github.com/ZeMQueiroz">GitHub</a><a href="https://www.linkedin.com/in/josemqueiroz/">LinkedIn</a><a href="#hero">Back to top</a></nav>
+      <div className="invitation">
+        <h2>Have a project in mind?</h2>
+        <a className="mail" href="mailto:zemqueiroz@gmail.com">zemqueiroz@gmail.com</a>
+      </div>
+      <div className="signature">
+        <a href="#hero"><img src="/qsl-icon.png" width="29" height="30" alt=""/>Quiet Stack Labs</a>
+        <nav aria-label="Footer"><a href="https://github.com/ZeMQueiroz">GitHub</a><a href="https://www.linkedin.com/in/josemqueiroz/">LinkedIn</a><a href="#hero">Back to top</a></nav>
+      </div>
     </footer>
   </main>
 }

@@ -14,12 +14,12 @@ h1 span{color:#aacbff}
 p{color:#bdc6d4;max-width:62ch}
 .intro p{font-size:clamp(1rem,1.65vw,1.45rem);margin:0}
 #work{padding-top:36px}
-article,#studio,footer{border-top:1px solid #ffffff24;padding:clamp(56px,8vw,120px) 0}
+article{border-top:1px solid #ffffff24;padding:clamp(56px,8vw,120px) 0}
 article{display:grid;grid-template-columns:40% 54%;gap:6%;align-items:center}
 h2,h3{font-size:clamp(2.15rem,4.1vw,4.2rem)}
 details{margin:24px 0}
 .visit{display:inline-block;color:var(--accent);border-bottom:1px solid;padding-bottom:3px}
-footer nav{margin-top:36px}
+
 @media(max-width:850px){
  article{grid-template-columns:100%;gap:36px}
  .intro small,.intro p{max-width:29ch}
@@ -90,3 +90,27 @@ figure:not(.portrait) video{width:91%;margin:auto}
 }
 
 [data-project=my5]{--accent:#ba9eff!important}
+
+#studio{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:7%;padding:clamp(32px,4vw,62px) 0;border-top:1px solid #ffffff24}
+.stack-art{width:100%;background:radial-gradient(ellipse closest-side,#174e804f,transparent 100%);filter:drop-shadow(0 10px 20px #2460ad33)}
+.bio h2{font-size:clamp(2.6rem,4.7vw,4.6rem);margin:12px 0 6px;letter-spacing:-.025em}
+.bio p{max-width:52ch;margin:18px 0 0;text-wrap:pretty}
+.bio .role{margin:0;color:#aacbff;font-size:clamp(1.08rem,1.5vw,1.32rem)}
+#contact{position:relative;isolation:isolate}
+#contact:before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:radial-gradient(ellipse at 76% 0%,#14345999,transparent 65%),linear-gradient(#0b1523,#06090e);border-top:1px solid #90b9e233}
+.invitation,.signature,.signature>a{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.invitation{padding:clamp(38px,5vw,76px) 0}
+.invitation h2,.mail{font-size:clamp(1.5rem,3.2vw,3.2rem);font-weight:300;letter-spacing:-.03em;line-height:1.32;margin:0}
+.mail{color:#a8d6ff;border-bottom:1px solid #79bfff7a;transition:color .25s,border-color .25s}
+.mail:hover{color:white;border-color:white;text-decoration:none}
+.signature{border-top:1px solid #ffffff20;padding:24px 0 36px;color:#b5c1d1}
+.signature>a{gap:10px;color:#eef4ff}
+@media(max-width:760px){
+ #studio{grid-template-columns:1fr;gap:16px;padding:20px 0 36px}
+ .stack-art{width:min(70%,290px);justify-self:center}
+ .invitation,.signature{align-items:flex-start;flex-direction:column}
+ .invitation{gap:8px}
+ .invitation h2{font-size:1.2rem}
+ .mail{font-size:clamp(1.25rem,7vw,2rem)}
+ .signature nav{gap:24px}
+}
