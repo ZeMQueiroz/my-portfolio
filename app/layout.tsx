@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     images: ["/og-v2.png"],
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/mark.svg", shortcut: "/mark.svg", apple: "/mark.svg" },
+  icons: { icon: "/qsl-amber-64.png", shortcut: "/qsl-amber-64.png", apple: "/qsl-amber-180.png" },
 };
 
 export const viewport: Viewport = {

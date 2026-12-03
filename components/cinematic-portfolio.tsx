@@ -6,7 +6,7 @@ const num=(i:number)=>String(i+1).padStart(2,"0");
 const tint=(i:number)=>({"--ink":items[i]?.color||"#f5a524"} as CSSProperties);
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const nav=[["Home","/"],["Work","/#work"],["Studio","/studio"],["Contact","/contact"]];
-function Mark(){return <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--ink)"/><path stroke="#0b0b0c" strokeWidth="4" strokeLinecap="round" d="M10 12h20M10 20h12M10 28h20"/></svg>}
+function Mark(){return <img src="/qsl-amber-256.png" alt="" width="36" height="36" />} 
 function Header({page}:{page:number}){
  const modal=useRef<HTMLDialogElement>(null),start=useRef(0);
  const [work,showWork]=useState(false);
